@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pranav Merugu — Senior .NET Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy2: #1A2D42;
+    --steel: #1E3A5F;
+    --blue: #2563EB;
+    --blue-light: #3B82F6;
+    --cyan: #06B6D4;
+    --cyan-dim: #0891B2;
+    --red: #EF4444;
+    --gold: #F59E0B;
+    --white: #F8FAFC;
+    --gray: #94A3B8;
+    --gray-dim: #475569;
+    --surface: #111827;
+    --surface2: #1F2937;
+    --surface3: #243447;
+    --border: rgba(255,255,255,0.07);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 4rem;
+    background: rgba(13,27,42,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-size: 1.1rem; font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+    color: var(--gray); text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    padding: 0.5rem 1.25rem;
+    background: var(--blue);
+    color: #fff; border-radius: 6px;
+    font-size: 0.85rem; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--blue-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+    bottom: 0; left: 20%;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; max-width: 800px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(6,182,212,0.3);
+    border-radius: 100px;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--cyan); text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    background: rgba(6,182,212,0.06);
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 .line2 { color: var(--cyan); }
+  .hero-sub {
+    font-size: 1.15rem; font-weight: 300;
+    color: var(--gray);
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--blue);
+    color: #fff; border-radius: 8px;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white); border-radius: 8px;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 2.2rem; font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--cyan); }
+  .stat-label { font-size: 0.82rem; color: var(--gray); margin-top: 0.3rem; font-weight: 300; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem; letter-spacing: 0.12em;
+    color: var(--cyan); text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--surface); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .skill-card {
+    background: var(--surface2);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--surface3); }
+  .skill-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+  .skill-card h3 {
+    font-family: var(--font-head);
+    font-size: 1rem; font-weight: 600;
+    margin-bottom: 0.75rem; color: var(--white);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem; font-weight: 500;
+    font-family: var(--font-mono);
+    background: rgba(255,255,255,0.05);
+    color: var(--gray);
+    border: 1px solid var(--border);
+  }
+  .tag.hot { background: rgba(37,99,235,0.15); color: #93C5FD; border-color: rgba(37,99,235,0.3); }
+
+  /* EXPERIENCE */
+  #experience { background: var(--navy2); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .exp-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+    padding-left: 2rem;
+  }
+  .exp-dot {
+    position: absolute; left: -2.4rem; top: 0.35rem;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--cyan);
+    border: 2px solid var(--navy2);
+    box-shadow: 0 0 0 3px rgba(6,182,212,0.2);
+  }
+  .exp-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .exp-title {
+    font-family: var(--font-head);
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--white);
+  }
+  .exp-company {
+    font-size: 0.9rem; color: var(--cyan);
+    font-weight: 500; margin-top: 0.1rem;
+  }
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: 0.78rem; color: var(--gray);
+    background: rgba(255,255,255,0.04);
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .exp-desc { color: var(--gray); font-size: 0.92rem; margin: 0.75rem 0; line-height: 1.7; }
+  .exp-highlights { list-style: none; }
+  .exp-highlights li {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.88rem; color: var(--gray);
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .exp-highlights li:last-child { border-bottom: none; }
+  .exp-highlights li::before {
+    content: '▸';
+    color: var(--cyan); font-size: 0.7rem;
+    margin-top: 0.3rem; flex-shrink: 0;
+  }
+  .exp-highlights strong { color: var(--white); font-weight: 500; }
+
+  /* PROJECTS */
+  #projects { background: var(--surface); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover { border-color: rgba(6,182,212,0.3); transform: translateY(-3px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem; color: var(--gray-dim);
+    margin-bottom: 1rem; letter-spacing: 0.1em;
+  }
+  .project-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .project-card p {
+    font-size: 0.88rem; color: var(--gray);
+    line-height: 1.65; margin-bottom: 1.25rem;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .project-metric {
+    display: flex; gap: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .metric {
+    font-family: var(--font-head);
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--cyan);
+  }
+  .metric-label { font-size: 0.72rem; color: var(--gray); margin-top: 0.1rem; }
+
+  /* ABOUT */
+  #about { background: var(--navy2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-text p {
+    color: var(--gray); font-size: 0.95rem; margin-bottom: 1.25rem; line-height: 1.8;
+  }
+  .cert-grid { display: flex; flex-direction: column; gap: 1rem; }
+  .cert-card {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: rgba(6,182,212,0.3); }
+  .cert-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .cert-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.15rem; }
+  .cert-card p { font-size: 0.78rem; color: var(--gray); }
+  .edu-card {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(6,182,212,0.08));
+    border: 1px solid rgba(37,99,235,0.25);
+    border-radius: 12px;
+  }
+  .edu-card h4 { font-size: 1rem; font-weight: 600; color: var(--white); }
+  .edu-card p { font-size: 0.85rem; color: var(--cyan); margin-top: 0.3rem; }
+  .edu-card span { font-size: 0.8rem; color: var(--gray); }
+
+  /* CONTACT */
+  #contact { background: var(--surface); text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner h2 {
+    font-family: var(--font-head);
+    font-size: 2.5rem; font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .contact-inner p { color: var(--gray); margin-bottom: 2.5rem; }
+  .contact-links {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 1.75rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--gray); font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; color: var(--gray-dim);
+  }
+  footer a { color: var(--cyan); text-decoration: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero-stats { gap: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">PM<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:pranavmerugu9033@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for new opportunities</div>
+    <h1>
+      Pranav<br/>
+      <span class="line2">Merugu</span>
+    </h1>
+    <p class="hero-sub">
+      Senior Full Stack .NET Developer crafting enterprise-grade healthcare & fintech systems — from cloud-native APIs to WPF desktops and Blazor apps.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">2<span>B+</span></div>
+        <div class="stat-label">Daily Transactions Processed</div>
+      </div>
+      <div>
+        <div class="stat-num">40<span>+</span></div>
+        <div class="stat-label">Hospital Sites Deployed</div>
+      </div>
+      <div>
+        <div class="stat-num">99<span>.98%</span></div>
+        <div class="stat-label">Uptime SLA Achieved</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-tag">// Technical Arsenal</p>
+  <h2 class="section-title">What I Build With</h2>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(37,99,235,0.15);">🔷</div>
+      <h3>.NET Ecosystem</h3>
+      <div class="skill-tags">
+        <span class="tag hot">.NET 8</span>
+        <span class="tag hot">ASP.NET Core</span>
+        <span class="tag hot">Blazor</span>
+        <span class="tag hot">WPF</span>
+        <span class="tag">C#</span>
+        <span class="tag">Entity Framework Core</span>
+        <span class="tag">gRPC</span>
+        <span class="tag">Minimal APIs</span>
+        <span class="tag">SignalR</span>
+        <span class="tag">LINQ</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(6,182,212,0.15);">🌐</div>
+      <h3>Frontend & UI</h3>
+      <div class="skill-tags">
+        <span class="tag hot">Angular 16</span>
+        <span class="tag hot">React.js</span>
+        <span class="tag hot">Blazor WebAssembly</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Bootstrap 5</span>
+        <span class="tag">HTML5 / CSS3</span>
+        <span class="tag">jQuery</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(245,158,11,0.15);">🖥️</div>
+      <h3>Desktop Development</h3>
+      <div class="skill-tags">
+        <span class="tag hot">WPF</span>
+        <span class="tag hot">MVVM Pattern</span>
+        <span class="tag hot">Prism Framework</span>
+        <span class="tag">Blazor Hybrid</span>
+        <span class="tag">XAML</span>
+        <span class="tag">Windows Forms</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(16,185,129,0.15);">☁️</div>
+      <h3>Cloud & DevOps</h3>
+      <div class="skill-tags">
+        <span class="tag hot">Azure</span>
+        <span class="tag hot">AWS</span>
+        <span class="tag hot">Docker</span>
+        <span class="tag hot">Kubernetes</span>
+        <span class="tag">Azure DevOps</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(139,92,246,0.15);">🗄️</div>
+      <h3>Data & Messaging</h3>
+      <div class="skill-tags">
+        <span class="tag hot">SQL Server 2022</span>
+        <span class="tag hot">Apache Kafka</span>
+        <span class="tag">Azure Cosmos DB</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Redis</span>
+        <span class="tag">RabbitMQ</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(239,68,68,0.15);">🧱</div>
+      <h3>Architecture & Patterns</h3>
+      <div class="skill-tags">
+        <span class="tag hot">Microservices</span>
+        <span class="tag hot">CQRS / MediatR</span>
+        <span class="tag">SOLID</span>
+        <span class="tag">DDD</span>
+        <span class="tag">Repository Pattern</span>
+        <span class="tag">Event-Driven</span>
+        <span class="tag">OAuth 2.0 / OIDC</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-tag">// Career Timeline</p>
+  <h2 class="section-title">Where I've Built</h2>
+  <div class="timeline">
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Full Stack .NET Developer</div>
+          <div class="exp-company">Medtronic — MN, USA</div>
+        </div>
+        <div class="exp-date">Jan 2025 – Present</div>
+      </div>
+      <p class="exp-desc">Architecting and delivering scalable healthcare applications on .NET 8, processing 500K+ daily clinical transactions across 40+ hospital sites.</p>
+      <ul class="exp-highlights">
+        <li><strong>API latency reduced 35%</strong> — .NET 8 Minimal APIs + gRPC replacing legacy REST endpoints</li>
+        <li><strong>Blazor WebAssembly dashboards</strong> — real-time patient monitoring with sub-second updates</li>
+        <li><strong>WPF desktop app (MVVM + Prism)</strong> — medical device configuration deployed to 40+ hospital sites</li>
+        <li><strong>Kafka event streaming</strong> — 12 microservices, 60% throughput improvement</li>
+        <li><strong>Azure OpenAI (GPT-4)</strong> — automated clinical docs, saving 3 hrs/day per provider team</li>
+        <li><strong>Docker + Kubernetes (AKS)</strong> — 8 microservices, zero-downtime deployments, 99.98% uptime</li>
+        <li><strong>CI/CD pipeline</strong> — deployment time cut from 4 hours to 22 minutes</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Full Stack .NET Developer</div>
+          <div class="exp-company">Wells Fargo — Hyderabad, India</div>
+        </div>
+        <div class="exp-date">Jan 2021 – Dec 2023</div>
+      </div>
+      <p class="exp-desc">Engineered secure banking applications processing $2B+ in daily transactions, with strict financial security and regulatory compliance across all systems.</p>
+      <ul class="exp-highlights">
+        <li><strong>WPF bank teller tool (MVVM)</strong> — adopted by 1,200+ tellers, 40% faster processing</li>
+        <li><strong>Blazor Server admin portal</strong> — replaced legacy WebForms, 55% faster page loads</li>
+        <li><strong>React.js + SignalR dashboards</strong> — live transactions with &lt;200ms latency</li>
+        <li><strong>SQL Server optimization</strong> — 45% throughput improvement via indexing & stored procedures</li>
+        <li><strong>AWS Lambda + API Gateway</strong> — auto-scaling for 10x traffic spikes</li>
+        <li><strong>92%+ unit test coverage</strong> — XUnit + Moq, strict TDD for all financial logic</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-tag">// Featured Work</p>
+  <h2 class="section-title">Systems I've Shipped</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01 / HEALTHCARE</div>
+      <h3>Clinical Workflow AI Platform</h3>
+      <p>Real-time patient monitoring system with Blazor WebAssembly front-end, Azure OpenAI documentation automation, and Kafka-powered event streaming across 12 microservices.</p>
+      <div class="project-stack">
+        <span class="tag hot">.NET 8</span>
+        <span class="tag hot">Blazor WASM</span>
+        <span class="tag">Azure OpenAI</span>
+        <span class="tag">Kafka</span>
+        <span class="tag">Kubernetes</span>
+      </div>
+      <div class="project-metric">
+        <div><div class="metric">35%</div><div class="metric-label">Latency reduction</div></div>
+        <div><div class="metric">500K+</div><div class="metric-label">Daily transactions</div></div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02 / DESKTOP</div>
+      <h3>WPF Medical Device Configurator</h3>
+      <p>On-premises WPF desktop application with MVVM architecture and Prism DI framework for configuring medical devices at hospital sites. Full offline capability with sync-on-connect.</p>
+      <div class="project-stack">
+        <span class="tag hot">WPF</span>
+        <span class="tag hot">MVVM</span>
+        <span class="tag">Prism</span>
+        <span class="tag">SQL Server</span>
+        <span class="tag">Azure Sync</span>
+      </div>
+      <div class="project-metric">
+        <div><div class="metric">40+</div><div class="metric-label">Hospital sites</div></div>
+        <div><div class="metric">99.98%</div><div class="metric-label">Uptime SLA</div></div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03 / FINTECH</div>
+      <h3>Banking Teller WPF Suite</h3>
+      <p>High-performance WPF application handling branch banking operations, with real-time balance lookups via SignalR and secure transaction processing backed by .NET Core 6 APIs.</p>
+      <div class="project-stack">
+        <span class="tag hot">WPF</span>
+        <span class="tag hot">SignalR</span>
+        <span class="tag">.NET Core 6</span>
+        <span class="tag">OAuth 2.0</span>
+        <span class="tag">SQL Server</span>
+      </div>
+      <div class="project-metric">
+        <div><div class="metric">1,200+</div><div class="metric-label">Active tellers</div></div>
+        <div><div class="metric">40%</div><div class="metric-label">Faster processing</div></div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04 / FINTECH</div>
+      <h3>Fraud Analytics Blazor Portal</h3>
+      <p>Blazor Server admin portal for fraud analysts replacing a legacy WebForms application, featuring real-time fraud signals, custom rule engines, and Power BI embedded dashboards.</p>
+      <div class="project-stack">
+        <span class="tag hot">Blazor Server</span>
+        <span class="tag">React.js</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">AWS Lambda</span>
+        <span class="tag">CQRS</span>
+      </div>
+      <div class="project-metric">
+        <div><div class="metric">55%</div><div class="metric-label">Faster page loads</div></div>
+        <div><div class="metric">$2B+</div><div class="metric-label">Transactions monitored</div></div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">05 / CLOUD</div>
+      <h3>Microservices CI/CD Platform</h3>
+      <p>Fully automated CI/CD infrastructure on Azure DevOps and GitHub Actions with Docker + AKS, supporting 8 containerized microservices with blue-green deployments and automated rollback.</p>
+      <div class="project-stack">
+        <span class="tag hot">Docker</span>
+        <span class="tag hot">Kubernetes</span>
+        <span class="tag">Azure DevOps</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Terraform</span>
+      </div>
+      <div class="project-metric">
+        <div><div class="metric">4hr→22m</div><div class="metric-label">Deploy time</div></div>
+        <div><div class="metric">0</div><div class="metric-label">Downtime deployments</div></div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">06 / DATA</div>
+      <h3>Real-Time BI & Analytics Pipeline</h3>
+      <p>End-to-end data pipeline using SSIS and Power BI transforming complex clinical and financial datasets into real-time executive dashboards, cutting reporting from 3 days to minutes.</p>
+      <div class="project-stack">
+        <span class="tag hot">Power BI</span>
+        <span class="tag">SSIS</span>
+        <span class="tag">SQL Server</span>
+        <span class="tag">Azure Cosmos DB</span>
+        <span class="tag">SSRS</span>
+      </div>
+      <div class="project-metric">
+        <div><div class="metric">3d→now</div><div class="metric-label">Report turnaround</div></div>
+        <div><div class="metric">2</div><div class="metric-label">Industries served</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-tag">// Background</p>
+  <h2 class="section-title">About Me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Senior Full Stack .NET Developer with 4+ years of experience shipping production systems in two of the most demanding industries — healthcare and financial services. I specialize in the full .NET ecosystem, from cloud-native ASP.NET Core APIs to Blazor web apps and WPF desktop tools.</p>
+      <p>At Medtronic, I work at the intersection of software engineering and clinical impact — building systems that clinicians and patients rely on daily. At Wells Fargo, I built the infrastructure that processed billions in transactions while meeting strict regulatory requirements.</p>
+      <p>I'm passionate about clean architecture, meaningful performance improvements, and delivering software that people actually use. Currently based in Kansas, open to relocation and remote opportunities.</p>
+    </div>
+    <div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(245,158,11,0.15);">🏅</div>
+          <div>
+            <h4>AWS Certified Cloud Architect</h4>
+            <p>Amazon Web Services</p>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(37,99,235,0.15);">🏅</div>
+          <div>
+            <h4>Microsoft Certified: Azure Fundamentals</h4>
+            <p>Microsoft Corporation</p>
+          </div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <h4>MS in Computer Science</h4>
+        <p>University of Central Missouri</p>
+        <span>2024 – 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-tag" style="text-align:center;">// Let's Connect</p>
+    <h2>Ready to Build<br/>Something Great?</h2>
+    <p>I'm open to senior .NET, full stack, or cloud architecture roles. Let's talk about what you're building.</p>
+    <div class="contact-links">
+      <a href="mailto:pranavmerugu9033@gmail.com" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        pranavmerugu9033@gmail.com
+      </a>
+      <a href="tel:9133493312" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        913-349-3312
+      </a>
+      <a href="https://linkedin.com" class="contact-link" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Pranav Merugu. Built with purpose.</span>
+  <span>KS, USA · Open to Relocation · <a href="mailto:pranavmerugu9033@gmail.com">pranavmerugu9033@gmail.com</a></span>
+</footer>
+
+</body>
+</html>
